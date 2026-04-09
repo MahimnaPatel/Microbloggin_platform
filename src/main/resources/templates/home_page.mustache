@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+{{> fragments/html_header}}
+
+<body>
+
+    {{> fragments/top_bar}}
+
+    <div class="container mt-5">
+        <div class="columns">
+            
+            <div class="column is-three-quarters">
+                {{> fragments/new_post_form}}
+                
+                <hr>
+
+                {{> fragments/no_content_message}}
+                {{> fragments/posts_container}}
+            </div>
+
+            <div class="column">
+                <div class="box">
+                    <p class="menu-label has-text-weight-bold">Trending This Week</p>
+                    <ul class="menu-list">
+                        {{#trending}}
+                            <li class="mb-2">
+                                <a href="/hashtagsearch?hashtags={{.}}" class="has-text-link is-size-6">
+                                    #{{.}}
+                                </a>
+                            </li>
+                        {{/trending}}
+                        
+                        {{^trending}}
+                            <li class="has-text-grey-light italic">No tags trending yet.</li>
+                        {{/trending}}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    {{> fragments/footer}}
+
+</body>
+</html>
